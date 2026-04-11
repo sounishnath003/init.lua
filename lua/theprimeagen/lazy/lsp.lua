@@ -21,6 +21,11 @@ return {
         })
         local cmp = require('cmp')
         local cmp_lsp = require("cmp_nvim_lsp")
+        local capabilities = vim.tbl_deep_extend(
+            "force",
+            {},
+            vim.lsp.protocol.make_client_capabilities(),
+            cmp_lsp.default_capabilities())
 
         require("fidget").setup({})
         require("mason").setup()
@@ -36,7 +41,7 @@ return {
             handlers = {
                 function(server_name) -- default handler (optional)
                     require("lspconfig")[server_name].setup {
-                        --capabilities = capabilities
+                        capabilities = capabilities
                     }
                 end,
 
@@ -59,7 +64,7 @@ return {
                 ["lua_ls"] = function()
                     local lspconfig = require("lspconfig")
                     lspconfig.lua_ls.setup {
-                        --capabilities = capabilities,
+                        capabilities = capabilities,
                         settings = {
                             Lua = {
                                 format = {
@@ -78,7 +83,7 @@ return {
                 ["tailwindcss"] = function()
                     local lspconfig = require("lspconfig")
                     lspconfig.tailwindcss.setup({
-                        --capabilities = capabilities,
+                        capabilities = capabilities,
                         filetypes = { "html", "css", "scss", "javascript", "javascriptreact", "typescript", "typescriptreact", "vue", "svelte", "heex" },
                     })
                 end,
@@ -110,6 +115,7 @@ return {
 
         vim.diagnostic.config({
             -- update_in_insert = true,
+            virtual_text = false,
             float = {
                 focusable = false,
                 style = "minimal",

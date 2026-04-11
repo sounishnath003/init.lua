@@ -1,5 +1,5 @@
 function ColorMyPencils(color)
-	color = color or "rose-pine"
+	color = color or "base16-atelier-dune"
 	vim.cmd.colorscheme(color)
 
 	vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
@@ -10,6 +10,14 @@ return {
 
     {
         "erikbackman/brightburn.vim",
+    },
+
+    {
+        'chriskempson/base16-vim',
+        name = "base16",
+        config = function()
+            ColorMyPencils();
+        end
     },
 
     {
