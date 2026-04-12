@@ -51,6 +51,6 @@ zenmode.lua
 
 ### Added Supports
 
-e873841 Fixed the treesitter to use the "Stable Master" branch.
-f90ea28 Added .files into .gitignore files
-9dff4e9 Ground 0 setup on primeagen vimsetup
+* e873841 Fixed the treesitter to use the "Stable Master" branch.
+* f90ea28 Added .files into .gitignore files
+* 9dff4e9 Ground 0 setup on primeagen vimsetup
