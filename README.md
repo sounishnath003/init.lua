@@ -51,6 +51,9 @@ zenmode.lua
 
 ### Added Supports
 
+* ab5589a added base16 colors gruvbox theme
+* 71471e9 added error lens + base16 colors
+* a8a7f10 (Update): Updated Readme with gitlog commits
 * e873841 Fixed the treesitter to use the "Stable Master" branch.
 * f90ea28 Added .files into .gitignore files
 * 9dff4e9 Ground 0 setup on primeagen vimsetup
